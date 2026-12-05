@@ -50,6 +50,6 @@ The deployment guides are deferred procedures. Archives are packages, not deploy
 
 Repository: https://github.com/p8zvvckk5s-jpg/ethereum-course-assignments/tree/main/Assignment_Lab5
 
-The student must upload the final PDF/code to Univ.AI LMS and confirm instructor/TA repository access; their GitHub usernames have not been supplied. No LMS upload is claimed.
+The instructor previously confirmed that public repository access is sufficient; collaborator invitations are not required under that clarification. The repository is public. The student must upload the final PDF/code to Univ.AI LMS. No LMS upload is claimed.
 
 Tutorial concept: Merunas Grincalaitis / merlox. The supplied tutorial MIT license is preserved in `TUTORIAL_LICENSE.txt`.

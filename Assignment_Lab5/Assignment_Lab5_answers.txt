@@ -174,7 +174,7 @@ If the instructor instead requests native ETH on cloud infrastructure, retain th
 
 Repository and LMS
 
-Programming files, lockfiles and local evidence are organized for the existing course repository: https://github.com/p8zvvckk5s-jpg/ethereum-course-assignments/tree/main/Assignment_Lab5 . The final report and code package identify exactly what ran locally. The student must upload the final PDF/code to Univ.AI LMS before the official deadline and verify instructor/TA repository access. No LMS submission is claimed.
+Programming files, lockfiles and local evidence are organized in the public course repository: https://github.com/p8zvvckk5s-jpg/ethereum-course-assignments/tree/main/Assignment_Lab5 . The instructor previously confirmed that public access is sufficient; collaborator invitations are not required under that clarification. The student must upload the final PDF/code to Univ.AI LMS before the official deadline. No LMS submission is claimed.
 
 Reproducible demonstration
 

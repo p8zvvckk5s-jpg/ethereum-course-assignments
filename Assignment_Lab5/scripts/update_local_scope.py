@@ -53,7 +53,7 @@ The deployment guides are deferred procedures. Archives are packages, not deploy
 
 Repository: https://github.com/p8zvvckk5s-jpg/ethereum-course-assignments/tree/main/Assignment_Lab5
 
-The student must upload the final PDF/code to Univ.AI LMS and confirm instructor/TA repository access; their GitHub usernames have not been supplied. No LMS upload is claimed.
+The instructor previously confirmed that public repository access is sufficient; collaborator invitations are not required under that clarification. The repository is public. The student must upload the final PDF/code to Univ.AI LMS. No LMS upload is claimed.
 
 Tutorial concept: Merunas Grincalaitis / merlox. The supplied tutorial MIT license is preserved in `TUTORIAL_LICENSE.txt`.
 ''',encoding='utf-8')
@@ -72,7 +72,7 @@ PDF含原始封面、姓名邮箱、当天日期、署名、理论答案、云�
 必须理解：合约和测试ETH转账在本地EVM中实际执行；外部预言机结果和证明校验仍是模拟。没有声称公平随机、生产安全或真实云部署。
 没有可用Docker/Linux环境，因此没有运行Fabric多节点网络。旧Fabric积分版仅作为拓展，不是本次主演示。
 
-提交最终PDF和代码包到LMS，核实老师/助教仓库访问权。LMS上传需你本人完成。
+老师此前已确认公开仓库即可，仓库已公开，不需要添加协作者。提交最终PDF和代码包到LMS，上传需你本人完成。
 仓库：https://github.com/p8zvvckk5s-jpg/ethereum-course-assignments/tree/main/Assignment_Lab5
 不用为本次作业购买云服务。云部署指南是后续拓展，不代表已经执行。
 ''',encoding='utf-8-sig')
