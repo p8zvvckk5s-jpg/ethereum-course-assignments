@@ -1,0 +1,24 @@
+{
+  "name": "lab5-cloud-casino-port",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Educational Fabric port; local evidence is not cloud deployment evidence",
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "demo": "node app/server.cjs",
+    "compile:evm": "node evm/scripts/compile.mjs",
+    "test:evm": "node evm/scripts/test.mjs",
+    "demo:evm": "node evm/scripts/demo.mjs",
+    "test:browser": "node evm/scripts/browser-check.cjs",
+    "invoke": "node app/invoke.cjs",
+    "package:chaincode": "python scripts/package_chaincode.py"
+  },
+  "dependencies": {
+    "@hyperledger/fabric-gateway": "1.7.1",
+    "@grpc/grpc-js": "1.13.4",
+    "ethers": "6.15.0",
+    "ganache": "7.9.2",
+    "solc": "0.4.24"
+  },
+  "engines": {"node": ">=20"}
+}

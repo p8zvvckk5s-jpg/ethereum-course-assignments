@@ -1,0 +1,610 @@
+{
+  "timestamp": "2026-12-04T10:49:43.727Z",
+  "network": "LOCAL EVM - MOCK ORACLE",
+  "chainId": 31337,
+  "contract": "0x09a402DA8f2400b9836717A1fB42089f03DE524e",
+  "compiler": "0.4.24+commit.e67f0147.Emscripten.clang",
+  "minimumBetWei": "1000000000000000",
+  "roundSize": 100,
+  "transactionHash": "0x7aa634a9ff59c9cb02f35527ad35b6d6554f1b6a02c5162e359428baddfe1418",
+  "blockNumber": 1,
+  "status": 1,
+  "prefillBets": 99,
+  "prefillTransactions": [
+    {
+      "hash": "0x0cd2c379b4ac44562082be0ade5ac32ac967a433330d14fe5f1ed58e4ea0e2ea",
+      "blockNumber": 2,
+      "status": 1,
+      "gasUsed": "213704"
+    },
+    {
+      "hash": "0x5dd521c7a6c6c3a436765dc5b76fd1b6d4978771854e9535340bae27946a6587",
+      "blockNumber": 3,
+      "status": 1,
+      "gasUsed": "142515"
+    },
+    {
+      "hash": "0xa8b7503de3ffbd970d37805517edc8a0eef134d312802c5ffc64ad30ebccf48a",
+      "blockNumber": 4,
+      "status": 1,
+      "gasUsed": "142515"
+    },
+    {
+      "hash": "0x4a50995f20b280c91b2956a9bb2dc1fb1f2e516556bb45cd3e42041f4f2e405a",
+      "blockNumber": 5,
+      "status": 1,
+      "gasUsed": "142515"
+    },
+    {
+      "hash": "0x33fc4393953a2353534cb70da7e1223c471f0ebadbfcd6d24e3e0f672ee710d7",
+      "blockNumber": 6,
+      "status": 1,
+      "gasUsed": "142515"
+    },
+    {
+      "hash": "0xa150d83d31f139bbfffefcfca68950969fe09a894a6436d07e2ddcabc8f85350",
+      "blockNumber": 7,
+      "status": 1,
+      "gasUsed": "142515"
+    },
+    {
+      "hash": "0xc31a36ca114159f90526137d08f2e370ece46d0b6d117d665098bd8e0de04e62",
+      "blockNumber": 8,
+      "status": 1,
+      "gasUsed": "142515"
+    },
+    {
+      "hash": "0x9249a81d0c7eecd3886a286b642a1b399b575e30787fc55f59f421ac737770ee",
+      "blockNumber": 9,
+      "status": 1,
+      "gasUsed": "142515"
+    },
+    {
+      "hash": "0x5bccbb7952c35c4bfbaf08c6629d57fb19d554d08157943efae9c4721c036876",
+      "blockNumber": 10,
+      "status": 1,
+      "gasUsed": "142515"
+    },
+    {
+      "hash": "0x2fbfad4fdec48606a2f15ff27f89be04a363344a15b1fd68321c8fae1173f5e7",
+      "blockNumber": 11,
+      "status": 1,
+      "gasUsed": "142515"
+    },
+    {
+      "hash": "0xeaaa20cfb58dd68a5c30595b7e8ac08c26b72bf5b962119b9f8058034b307a8d",
+      "blockNumber": 12,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xdeb61d7c89f61c0aeee084e70e532258a902e18a6d733010c32a30e34c16f10c",
+      "blockNumber": 13,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xc316871e048e306ec411e73fa99743ced4b097f106c94aaaf51359aadd8acd18",
+      "blockNumber": 14,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xe08177151b4a01966de01a73a58eb35f15212629b485814d20b15b5245bcafdd",
+      "blockNumber": 15,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x0a4abb681aee9399b5e843cfb4f7066a4865acfaf3d922236d5703c51e35b0a1",
+      "blockNumber": 16,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x483b68f19f2ff083848fdec378e6bc1e85ef68fdf05cb5b977e325dd53001508",
+      "blockNumber": 17,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x33448738d80e54c5623666b756ec31dda4b29aff2179c462f17b31399de1051e",
+      "blockNumber": 18,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xd1f83ab90f5b66d08fa6b78e046ae61c76bdd516710b44470deb0bcb64ab5ab5",
+      "blockNumber": 19,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xec12f354ee9548e0bb56fd13b9d7da4c28e43ebc45b95087e83693e5c7b2601e",
+      "blockNumber": 20,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x13fcf61e7b90b0aead44ba83d3b5699d552ff1760f51f050f8e46a7e9f619f6e",
+      "blockNumber": 21,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x9e46929de59e50c0b1cc586e527f020b6a79d5fa023bb7952a4825a06f5f28a1",
+      "blockNumber": 22,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x58b1514f987cfa39b2330b1cffe11b4b641aa3c3d536a9c39e074518b2fc22c9",
+      "blockNumber": 23,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x9e838b55c973fed0bee144ed7050d67aa36a64d5dbe206f623f6439d5d913e09",
+      "blockNumber": 24,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x4468d18c3211fbbb03035d280a0b767f538defe27ca89b682055c0593202e100",
+      "blockNumber": 25,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xb48d2f0a3adc275b532b707ba32133c07c8d4db399b94f8d190d8c11bc20e0a2",
+      "blockNumber": 26,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x82d4db09644f3e4e7eaca080be9f22641e27a2cd486196011bd007245fd23b98",
+      "blockNumber": 27,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xdb6da639e480cb9dc54ccf10e975322e9908797532688ed69a09e4b2ed92c1f2",
+      "blockNumber": 28,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x431add964a702cd0557506d615cb952c2b655637ff59ff50bc7cb75971863dfb",
+      "blockNumber": 29,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x94de7b1e5749bd1868681ee055215c6cbe92113f590f2db5aebf9dfa94f2c94b",
+      "blockNumber": 30,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xe95257e4220addffe43487965552fc68440102f1e7681552b50fef718a9dce4c",
+      "blockNumber": 31,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xd8e0c5dc87a4e60636c2540ace6fae91fa4ddcf6b2d4619704c75b1d73c571f7",
+      "blockNumber": 32,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xb0e80b429ad38458b2a1cb5ecfdce5a25c7ce74b6a21f325b1a13ac01e7b934b",
+      "blockNumber": 33,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x50a35ef7a3b15b5509adb8db91ae21f4ebab7323132eea59aa6f5c4daa22ea51",
+      "blockNumber": 34,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x88e7804141e1c2487b232b15cb1bb41028803d6e0a5d5a9f05d1b349c44bcede",
+      "blockNumber": 35,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xad5611650446bca6e96c68600660ac0a625cdc6a58ffb5ddb01e6b9d24b35fdf",
+      "blockNumber": 36,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x65380d15f96ef4b19dd800a01a466707951205656c73d1ea2f4022191e9e3b1d",
+      "blockNumber": 37,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x275ecb79d8e2ba5a20f688fb0a1365f49922548d616ddb19e0568a89aaaaf684",
+      "blockNumber": 38,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x79d6c61aa03a78c1ce9a769ef44632b950ec1354d72d1bd298b969672d4996d8",
+      "blockNumber": 39,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x875f171e5ef05643563536f453b4ea97382473536d78f7e6d34e551ee1366876",
+      "blockNumber": 40,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x47d506ca9b45212fba6829eeb36411e8f8f0fd2762d096a38c282005d786d50b",
+      "blockNumber": 41,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xc53fc4bfd10244ee19d24f499f1dc7d386c3380985301441e840f7401d4db435",
+      "blockNumber": 42,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x34813ccf73c95579704674305fdebafd11c2039fad618921dead80c6f408e442",
+      "blockNumber": 43,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x78a01a570afd8afd9a2c37ca66393c16aff678345b8b948c32262149f3b70dcf",
+      "blockNumber": 44,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x3f0cd832c4cc33d17111f4a8f4b97e544ffc369b111e2ef16665b256cb1d8f29",
+      "blockNumber": 45,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xdc3d4f485c84d39f2c27b5a535fc2e4fadd7023f713c59e0068e3eecad7e90ee",
+      "blockNumber": 46,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xb6832da870cdeefa392bb281775401dbeccb0ccb42687dd3d0ff6448abe7405f",
+      "blockNumber": 47,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xa21265cfdca078ac8df26d26611fd17393a065e7fb95d2e556d0d02ec952a640",
+      "blockNumber": 48,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xf0aea4f9b82513fe27684254d7802546ec26765ec48aa65f8f7320da37bf52d8",
+      "blockNumber": 49,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x6f273f5f009ecc2a7fa4835d00a1698da9b5a6be58c309a2ca7a2796ab043293",
+      "blockNumber": 50,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xfa350f81c7d5c4bb38c1dc7ff0526858368e59f760cb9229627da8fe0debb8c7",
+      "blockNumber": 51,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x774cc1a1dcc160e79aab1fba64769edcc1fefb156a90895cb8bfde4329ac8766",
+      "blockNumber": 52,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x5d8674623ab5d2c18540466120cdee13ceba3bd30b9077747e601af8ce2774b0",
+      "blockNumber": 53,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x3bfb8e6b35172d40c361d3d8ddcda9fa39333895d1d7f8c073132b6f509401cc",
+      "blockNumber": 54,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xf8b3c1c0260323c86c3cc2c206aaefdc1fff5d0620e54dbbdb22f7002ea25d07",
+      "blockNumber": 55,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xb184bb9474bcf9d00f2706a204731ee826771face80efb67690d7ab3dd77419a",
+      "blockNumber": 56,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x9e8d9b29bcab1f179a41bc6ba19f82ff6a11d69d377ed7ac524f3f5d106b5356",
+      "blockNumber": 57,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x9d6cf0a2d548c7244890fb6c7fd19a37902548e51e26e798bf7337e6407362dd",
+      "blockNumber": 58,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x1ad19e21286229648125906411b9dfae4bde11b2e2f1e64fbbe8261df31153a5",
+      "blockNumber": 59,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xf912f61a2799f2547dc07c67dc34f308ea9035a697b706bf7880ae2a7da162b2",
+      "blockNumber": 60,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x8c531d558ee88533b74677d5cceb024589130f7f4c787b1e18f72ae4aaa21471",
+      "blockNumber": 61,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x0b5b93a858c5261d22850482d3351d29d27c0d4939f0b5c38678c0f0a87b2b6e",
+      "blockNumber": 62,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x6578fb5444207fb14049928b40af6997233d77d519c25b0f8abda455eb932ec8",
+      "blockNumber": 63,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x5fd882916df0b7f765067f222c8be258fdca40cec1cea56b9cd0a95818bc1cf2",
+      "blockNumber": 64,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x13dcd1fade753617ddaeca21ba78ac61c28c9d488f2dec0f89c46d1ff543f177",
+      "blockNumber": 65,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x7d139eb0da3d4976036d78b7fc0317a38d5633bc2a3c63a7b3f397d942e7ae4d",
+      "blockNumber": 66,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xab7db0634ca03c9fa80088cca79918bc1c54ec811e456c522819d3a895f2b481",
+      "blockNumber": 67,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x4a3793d9ab4f78365b4c1325609d7f98d947ed82933ce491d1eaa895f212dc97",
+      "blockNumber": 68,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xc67cca30a099aeb0566f9e5a59eb57739af42a09a534c080499d67203bfea99a",
+      "blockNumber": 69,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x03e4b0758a26cdcddf926f60ee873f388a089106216a1923b4202f35e891e20a",
+      "blockNumber": 70,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x9abe6cefa9eb4b8ecb6213099032843714a665bd76149f88d05cb7ce258c73fd",
+      "blockNumber": 71,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xe95412f981536b5038e8b236f07c41394539b962bf2180424efa8359e53dffac",
+      "blockNumber": 72,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xd1e8ccd74b208c97d67cd31a22e37e4248065b1c5a6f79df86b96321494edb3f",
+      "blockNumber": 73,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x2f6e72954f4fc1d82c7589f2bfa9d36346db8c77ca8bb95d6143a6466c9a2655",
+      "blockNumber": 74,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x7f8365c4d456a7eb661ca6edb6b57c76a73e830ab243480ee531e9f98247ce28",
+      "blockNumber": 75,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x8dae844fb1f00b53afb75ec19105797688abd0124ece77124d3123e4575cb44a",
+      "blockNumber": 76,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xdb202f43b8dc20f6dfcde2e7982628f7d5e33d00715951b689bcea5f8afb2a07",
+      "blockNumber": 77,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xbdfab8d663492de6f44589425fa5cce6516d3253ff196cbc3cac0be406562923",
+      "blockNumber": 78,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x1a7291b55c2bdca9de8779b4f4efa03860f7f338610e6d02762561b5bb9fba71",
+      "blockNumber": 79,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x837364390264b3f97ecabb9ce4a08cbd0ceda06e3e7a36da8299af2422e412df",
+      "blockNumber": 80,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xab527b83496df95c291238d0b47f91b452c5052eb1437f3018bd2500dbf76f6d",
+      "blockNumber": 81,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xb9595df7ddeaa02f479c0482c49c6417d92a097dc11393e50ad1f288f3b6db01",
+      "blockNumber": 82,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x50fe2d6c44f14aa0b729e9818abe5353e904cdd307cb51872a58e61b4b924a6a",
+      "blockNumber": 83,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xd3e61b7e770bbca6341d9451995095fc91952c937d90b36d7a302e9fc62b0bb5",
+      "blockNumber": 84,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x18c15fed433645660e1462d0ea30a5133526a472d74b11706843dcbb04652a2b",
+      "blockNumber": 85,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x39795b5594ec37ab18ee181191b7568fc6b0a23ca098ef439eae78e3ddfd41c3",
+      "blockNumber": 86,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xcb1652d03e5b176aaaaa341583064d72c6c58d0a6df2b3a42ae5b9f025a07edf",
+      "blockNumber": 87,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xb6a856f28d51a4669cb71de2bf12eddf1b101a472574cb2fbc7b8fe197d6c78e",
+      "blockNumber": 88,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x995337a3b230f284d9da30cada596add23db8914a9b10b9d17dc966da2e314cd",
+      "blockNumber": 89,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x9ba5a5299cc7e2effc34751d3e357ec11bdf8351bc2394bab05691fe1521c10f",
+      "blockNumber": 90,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x0e3616027275ad7823281f5b600011ce201b9150246619100fdd9cbafd257fb4",
+      "blockNumber": 91,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x052bc20d268f9f1e34102100be5db72c64e1cd84f77312497ce535e2b08866cc",
+      "blockNumber": 92,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x44efcbf7aa1e546314318b378f648ec462ba8542ccbd65a00b3ba73c8687964f",
+      "blockNumber": 93,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xd342500bbbc22239d1516e2ce48c888fc440b53e36ec03cc29a79dcc71673e35",
+      "blockNumber": 94,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xdb86b42101ea16abf6711ae130dfbb146ba0b957a5bc7f0d21e7f51050276070",
+      "blockNumber": 95,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xf95ba444eff26597dd12984f9b9fce2d1b69cddc16f52c013fbc7d50d931ce9d",
+      "blockNumber": 96,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x37fb23f8bbf99e514a8dff643ca8714d2e18a13a69fa261c0139cdbdd84c698a",
+      "blockNumber": 97,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x63df3197142fc7bec9afba4ad703e125dfda4e1ed1c51be6945cbce7cd155ca7",
+      "blockNumber": 98,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x392a1807dc79ed941ea4c347d415d3ea2d960a9e367298a3ba53ddbb1be5a45e",
+      "blockNumber": 99,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0xbfca6caf1a01e7d72caa85b0100d6f96e39fe0c67de415cb521040c2c978a6bc",
+      "blockNumber": 100,
+      "status": 1,
+      "gasUsed": "103051"
+    }
+  ],
+  "limits": "Real EVM bytecode executed on local Ganache. Oracle callback/proofs are mocked. Not a cloud, Sepolia, mainnet or Fabric deployment."
+}

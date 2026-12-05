@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-12-04T10:50:43.302Z",
+  "network": "LOCAL EVM - MOCK ORACLE",
+  "chainId": 31337,
+  "contract": "0x09a402DA8f2400b9836717A1fB42089f03DE524e",
+  "checks": [
+    "Connected browser to local chain and bytecode; 99 real prefill transactions visible",
+    "100th bet submitted through browser with native test ETH",
+    "Oracle request confirmed on local EVM",
+    "Authorized mock callback settles round and advances to round 2",
+    "Nonzero native test ETH claim entitlement displayed",
+    "Prize claimed through browser with successful receipt",
+    "Mobile width 390px has no horizontal overflow",
+    "No browser JavaScript errors"
+  ],
+  "claimableBeforeClaimETH": "0.00909090909090909",
+  "receipts": [
+    {
+      "hash": "0xf0a3f34e1b3282ad27552f28c26d3f60afec56ad3a89334c5d1cb7de80e58541",
+      "blockNumber": 101,
+      "status": 1,
+      "gasUsed": "103051"
+    },
+    {
+      "hash": "0x40fe679bd184ecd3ec80a0dda209110d0f89ee4798ee797ff713d674e024e10a",
+      "blockNumber": 102,
+      "status": 1,
+      "gasUsed": "124079"
+    },
+    {
+      "hash": "0x826efd1644bcc89783725faf85027474a211561b069089d51e484593c207c9f0",
+      "blockNumber": 103,
+      "status": 1,
+      "gasUsed": "68958"
+    },
+    {
+      "hash": "0xc7c94cbfa57f4722b66bc16fbfe8d5b4fbb79834a2f92b4e1f21934fde02a080",
+      "blockNumber": 104,
+      "status": 1,
+      "gasUsed": "75177"
+    }
+  ],
+  "pageErrors": []
+}

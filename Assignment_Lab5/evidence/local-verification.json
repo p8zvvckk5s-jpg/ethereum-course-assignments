@@ -1,0 +1,76 @@
+{
+  "executedOn": "2026-12-04",
+  "command": "npm test",
+  "exitCode": 0,
+  "tests": 11,
+  "passed": 11,
+  "failed": 0,
+  "scope": "Local transactional state double, adapter fixtures and real localhost HTTP test only",
+  "cloudDeployment": false,
+  "fabricPeerNetworkExecuted": false,
+  "results": [
+    {
+      "test": "Oracle REST port builds namespaced write request but does not invent commit success",
+      "status": "passed"
+    },
+    {
+      "test": "Oracle read routing and HTTP rejection are distinct from writes",
+      "status": "passed"
+    },
+    {
+      "test": "IBM adapter fails closed on absent connection credentials",
+      "status": "passed"
+    },
+    {
+      "test": "CA attribute gates initialization; config cannot be overwritten",
+      "status": "passed"
+    },
+    {
+      "test": "minting requires admin and positive safe integers",
+      "status": "passed"
+    },
+    {
+      "test": "invalid number, stake, balance, duplicate and missing round are rejected atomically",
+      "status": "passed"
+    },
+    {
+      "test": "full 100-player round preserves funds, equal shares and deterministic remainder",
+      "status": "passed"
+    },
+    {
+      "test": "no-winner round refunds exact original stakes",
+      "status": "passed"
+    },
+    {
+      "test": "timeout refunds incomplete rounds and closes betting/reveal",
+      "status": "passed"
+    },
+    {
+      "test": "same proposal and state produce identical results and bytes on three simulated endorsers",
+      "status": "passed"
+    },
+    {
+      "test": "real local HTTP demo serves labels and runs 100-player workflow without claiming cloud use",
+      "status": "passed"
+    }
+  ],
+  "observedAssertions": {
+    "participantCount": 100,
+    "initialParticipantCredits": 100000,
+    "pot": 1001,
+    "winnerPayouts": [
+      335,
+      333,
+      333
+    ],
+    "remainingEscrow": 0
+  },
+  "metadataGeneration": {
+    "command": "node node_modules/fabric-shim/cli.js metadata generate --file ../build/metadata.json",
+    "exitCode": 0
+  },
+  "sourceSha256": {
+    "chaincode/index.js": "aeee10b223a078d808ae982a17e6b0212b7fcc8d47700dad536fcd1120af5b88",
+    "chaincode/lib/casino.js": "b5981f628bafff7f0830624dbaacc66f175e3b5ccd213d65feb37d5ff985f0a7"
+  }
+}

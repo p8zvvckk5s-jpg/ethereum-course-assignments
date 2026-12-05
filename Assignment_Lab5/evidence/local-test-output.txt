@@ -1,0 +1,17 @@
+Recorded tool execution: npm test
+Date: 2026-12-04
+
+PASS Oracle REST port builds namespaced write request but does not invent commit success
+PASS Oracle read routing and HTTP rejection are distinct from writes
+PASS IBM adapter fails closed on absent connection credentials
+PASS CA attribute gates initialization; config cannot be overwritten
+PASS minting requires admin and positive safe integers
+PASS invalid number, stake, balance, duplicate and missing round are rejected atomically
+PASS full 100-player round preserves funds, equal shares and deterministic remainder
+PASS no-winner round refunds exact original stakes
+PASS timeout refunds incomplete rounds and closes betting/reveal
+PASS same proposal and state produce identical results and bytes on three simulated endorsers
+PASS real local HTTP demo serves labels and runs 100-player workflow without claiming cloud use
+
+Tests 11; Pass 11; Fail 0; Exit code 0.
+Scope: local only, not IBM/Oracle cloud evidence.

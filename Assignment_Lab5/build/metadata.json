@@ -1,0 +1,217 @@
+{
+    "$schema": "https://hyperledger.github.io/fabric-chaincode-node/main/api/contract-schema.json",
+    "contracts": {
+        "Casino": {
+            "name": "Casino",
+            "contractInstance": {
+                "name": "Casino",
+                "default": true
+            },
+            "transactions": [
+                {
+                    "name": "InitGame",
+                    "tags": [
+                        "SUBMIT",
+                        "submitTx"
+                    ],
+                    "parameters": [
+                        {
+                            "name": "arg0",
+                            "description": "Argument 0",
+                            "schema": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Credit",
+                    "tags": [
+                        "SUBMIT",
+                        "submitTx"
+                    ],
+                    "parameters": [
+                        {
+                            "name": "arg0",
+                            "description": "Argument 0",
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "arg1",
+                            "description": "Argument 1",
+                            "schema": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "OpenRound",
+                    "tags": [
+                        "SUBMIT",
+                        "submitTx"
+                    ],
+                    "parameters": [
+                        {
+                            "name": "arg0",
+                            "description": "Argument 0",
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "arg1",
+                            "description": "Argument 1",
+                            "schema": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Bet",
+                    "tags": [
+                        "SUBMIT",
+                        "submitTx"
+                    ],
+                    "parameters": [
+                        {
+                            "name": "arg0",
+                            "description": "Argument 0",
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "arg1",
+                            "description": "Argument 1",
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "arg2",
+                            "description": "Argument 2",
+                            "schema": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Reveal",
+                    "tags": [
+                        "SUBMIT",
+                        "submitTx"
+                    ],
+                    "parameters": [
+                        {
+                            "name": "arg0",
+                            "description": "Argument 0",
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "arg1",
+                            "description": "Argument 1",
+                            "schema": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "RefundExpired",
+                    "tags": [
+                        "SUBMIT",
+                        "submitTx"
+                    ],
+                    "parameters": [
+                        {
+                            "name": "arg0",
+                            "description": "Argument 0",
+                            "schema": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Claim",
+                    "tags": [
+                        "SUBMIT",
+                        "submitTx"
+                    ],
+                    "parameters": [
+                        {
+                            "name": "arg0",
+                            "description": "Argument 0",
+                            "schema": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "GetRound",
+                    "tags": [
+                        "SUBMIT",
+                        "submitTx"
+                    ],
+                    "parameters": [
+                        {
+                            "name": "arg0",
+                            "description": "Argument 0",
+                            "schema": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "GetBalance",
+                    "tags": [
+                        "SUBMIT",
+                        "submitTx"
+                    ]
+                },
+                {
+                    "name": "GetIdentity",
+                    "tags": [
+                        "SUBMIT",
+                        "submitTx"
+                    ]
+                }
+            ],
+            "info": {
+                "title": "",
+                "version": ""
+            }
+        },
+        "org.hyperledger.fabric": {
+            "name": "org.hyperledger.fabric",
+            "contractInstance": {
+                "name": "org.hyperledger.fabric"
+            },
+            "transactions": [
+                {
+                    "name": "GetMetadata"
+                }
+            ],
+            "info": {
+                "title": "",
+                "version": ""
+            }
+        }
+    },
+    "info": {
+        "version": "1.0.0",
+        "title": "casino"
+    },
+    "components": {
+        "schemas": {}
+    }
+}

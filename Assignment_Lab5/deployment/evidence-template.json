@@ -1,0 +1,28 @@
+{
+  "status": "NOT_DEPLOYED",
+  "asOf": "2026-12-04",
+  "reason": "No IBM or Oracle cloud accounts or provisioning access available",
+  "taClarification": "Student supplied TA reply on 2026-12-04: local work accepted and cloud deployment can be deferred without cloud accounts",
+  "assetModelApproval": "Not assumed for optional Fabric credit extension",
+  "clouds": {
+    "ibm": {
+      "deployed": false,
+      "region": null,
+      "channel": null,
+      "packageId": null,
+      "transactionIds": [],
+      "validCommitEvidence": [],
+      "websiteUrl": null
+    },
+    "oracle": {
+      "deployed": false,
+      "region": null,
+      "channel": null,
+      "packageId": null,
+      "transactionIds": [],
+      "validCommitEvidence": [],
+      "websiteUrl": null
+    }
+  },
+  "primarySubmission": "Executed local EVM with native test ETH; credit substitution is not the primary asset model"
+}

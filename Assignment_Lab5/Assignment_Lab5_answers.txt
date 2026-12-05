@@ -1,0 +1,251 @@
+Part I.1 - Alternative distributed ledgers
+
+(a) Channels in Hyperledger Fabric
+
+A channel is a logically isolated communication and transaction domain for an authorized set of organizations. It has its own configuration, policies and ledger. A peer can join several channels, keeping a separate ledger for each; ordinary channel-ledger data is not disseminated to non-members. Private-data collections can restrict distribution further within a channel. [1]
+
+(b) Two peer roles
+
+An endorsing peer simulates chaincode against its current state and signs the resulting proposal response/read-write set. A committing peer validates ordered transactions and appends the block to its channel ledger, applying only valid writes to the world state. These roles overlap: an endorser is also a committer, while a committer need not endorse a particular chaincode. Ordering nodes are a separate component. [2]
+
+Version assumptions for the following tables
+
+The assignment uses legacy IOTA terms such as Tangle tips, transaction bundles and Winternitz signature security levels. I answer those items using that course-era model, not the substantially different 2025 IOTA design. Fabric answers use the execute-order-validate architecture of Fabric 1.x and later, with the Fabric 2.x lifecycle used in the implementation. [3-6]
+
+For IOTA, "fully confirmed" in the stated question means a consistent transaction referenced, directly or indirectly, by every current tip. It does not mean that any probabilistic confirmation estimate is an unconditional guarantee under arbitrary network changes. [3]
+
+Answer map
+
+I.1(c): eight statements are answered on the next page. I.2(a-d): comparison, nondeterminism, the exact 25% probability, and consensus. I.2(e): ten further true/false statements. Part II: cloud review, the executed native-ETH local EVM application, verification evidence and the optional Fabric portability extension.
+
+Part I.1(c) - Statement checks
+
+Statement | Answer | Explanation or correction
+
+IOTA uses a blockchain as its main data structure. | False | Legacy IOTA uses the Tangle, a directed acyclic graph of transactions, rather than a linear chain of blocks. [3]
+
+Smart contracts in Hyperledger are called chaincode. | True* | For Hyperledger Fabric, smart contracts are implemented within chaincode. Hyperledger is a family of projects; the statement should specify Fabric. [4]
+
+All channel nodes must install all channel chaincodes. | False | Install chaincode on peers that execute it for endorsement or local queries. Other committing peers can validate endorsed results without installing every chaincode. Orderers do not execute application chaincode. [5]
+
+Each Fabric channel maintains its own ledger. | True | A separate logical ledger is maintained for each channel. [1]
+
+Every committing peer is always an endorsing peer. | False | A committer may only validate and commit; endorsement requires installed/running code and the relevant endorsement role. [2]
+
+IOTA mixes an account and a UTXO scheme. | False* | For the legacy bundle-era ledger assumed here, balances are account/address based. Consuming a full address balance and creating change is not the same as a UTXO ledger. The Chrysalis upgrade explicitly changed the account model to UTXO. [6,6b]
+
+A transaction referenced by all tips can lose that status when one valid transaction is attached. | False | Under the stated consistent-DAG model, a new transaction referencing existing tips also indirectly references their ancestors. Adding it cannot undo the existing transaction's universal ancestry. [3]
+
+Bundle transaction count is independent of private-key security level. | False | Higher legacy signature security levels require more signature fragments/transaction entries, so bundle size can increase even for the same transfer. [6]
+
+* Version-dependent item: this answer uses strict ledger terminology consistently with the legacy bundle questions. A loose "hybrid" description can refer to input/output-like spending mechanics. Later IOTA 2.0 proposals combine account outputs with UTXO, but that does not make the legacy ledger itself a literal account/UTXO hybrid. [6,6b]
+
+Part I.2(a-d) - Hyperledger Fabric
+
+(a) Two benefits and two disadvantages versus public Ethereum
+
+Benefit 1: permissioned identities, channels and private-data mechanisms support selective business-data sharing. Benefit 2: configurable endorsement/ordering and the absence of mandatory public-chain gas payments allow consortium-specific governance and cost models. Infrastructure and administration still cost money; performance depends on the deployment. [1,7]
+
+Disadvantage 1: admission and governance depend on a consortium, giving less open participation and censorship resistance than public Ethereum. Disadvantage 2: operators must run/manage CAs, MSPs, peers, orderers and policies; the application lacks public Ethereum's native ETH settlement and broad public composability. [7]
+
+(b) How nondeterminism is handled
+
+Fabric does not make arbitrary Go/Java/JavaScript code deterministic. Required endorsers simulate a proposal and sign its response, including read-write effects. The client/gateway must gather matching responses satisfying the endorsement policy. Different random outcomes produce inconsistent responses and cannot be combined as endorsements for one payload. Validation checks endorsements and read-version dependencies before valid writes are applied. [4,8]
+
+Thus nondeterminism can cause failed endorsement or poor liveness rather than divergent committed state. Committing peers do not rerun a fresh local RNG to apply the transaction. Developers should avoid peer-local random/time/network input and instead supply agreed/verifiable external data in the proposal. [4,8]
+
+(c) Probability that all three agree
+
+Assume independent unbiased RNG outputs and otherwise identical read sets. There are 2^3 = 8 equally likely triples. Only (0,0,0) and (1,1,1) agree, so P(all agree) = (1/2)^3 + (1/2)^3 = 2/8 = 1/4 = 25%. This is unanimity, not merely a two-of-three majority. A fixed/shared seed would violate the independence assumption.
+
+(d) When consensus is reached
+
+For an accepted ledger update, enough matching endorsements satisfy policy, the ordering service establishes a common final transaction order, and peers deterministically validate and commit the ordered block. Only valid transactions update world state; invalid transactions may remain in block history. Ordering agreement alone is not proof that an application transaction is valid. Applications should wait for a VALID commit status; it is unnecessary for every peer to acknowledge synchronously. [8]
+
+Part I.2(e) - Statement checks
+
+Statement | Answer | Explanation or correction
+
+Fabric uses validate-order-execute. | False | The normal application transaction flow is execute (simulate/endorse), order, then validate/commit. Preliminary access/format checks do not change that name. [4,8]
+
+A peer shares a ledger only with nodes in the same channel. | True* | Channel-ledger dissemination is restricted to authorized channel members; private collections can narrow distribution further. [1]
+
+Participants receive cryptocurrency incentives for running Fabric. | False | Fabric has no required native cryptocurrency/mining reward. Incentives and any application token are consortium/application choices. [7]
+
+Hyperledger Fabric has been deprecated. | False | Fabric remains a maintained enterprise DLT. Retirement/replacement of a vendor's old hosted product is distinct from deprecation of Fabric itself. [7,9]
+
+The ordering service packages transactions into blocks. | True | Ordering service responsibility. [8]
+
+Anyone can join and operate a peer without invitation. | False | Fabric is permissioned: recognized identities, organizational membership and channel/network policies govern admission. [10]
+
+Two peer roles are endorsing or validating. | True* | Validating/committing and endorsing are two main functions, not mutually exclusive alternatives. Other roles include anchor and leader. [2]
+
+The MSP is responsible for network access control. | True* | The MSP validates identities and organizational roles; access decisions also depend on policies/ACLs and application checks. An MSP is not a standalone login server. [10]
+
+Native chaincode can use Go, Node.js and Java. | True | Supported chaincode implementation ecosystems. [5]
+
+A Fabric ledger contains world state and blockchain. | True | World state holds current valid key/value state; blockchain preserves ordered block history. [11]
+
+* These qualifications prevent treating peer roles as exclusive or the MSP as the entire authorization system.
+
+Part II - Review of the five cloud options
+
+Review date: December 4, 2026. The TA allows students without cloud accounts to work locally and defer cloud deployment. The primary working submission therefore runs the original Solidity-style application on a local EVM with native test ETH. The five-cloud review and IBM/Oracle Fabric preparation remain portability research, not claims of cloud use.
+
+Cloud | Offering and tutorial assessment | Relevance to this port
+
+AWS | AMB documentation covers Ethereum access and Fabric, but currently announces no new customers from Oct. 29, 2026 and end of support Sept. 29, 2027. Old onboarding tutorials are therefore not a reliable new-account route. [12] | Reviewed, not selected. Existing-account eligibility must be checked; generic compute is a separate self-managed route.
+
+IBM Cloud | IBM Support for Hyperledger Fabric replaces the older Software Edition; it uses Kubernetes/console-managed Fabric components. Current deployment docs require infrastructure and entitlement. [9] | Selected target A: native Node.js Fabric chaincode plus TLS Fabric Gateway. Not provisioned.
+
+Oracle OCI | Oracle Blockchain Platform tutorials cover instance creation and installing/deploying/invoking chaincode. REST gateway request shape depends on the instance/API version. [13] | Selected target B: same native chaincode plus Oracle REST request adapter. Not provisioned.
+
+Google Cloud | Blockchain Node Engine hosts nodes; Blockchain RPC provides JSON-RPC access with endpoints obtained from the console. These are not automatic migrations of Solidity logic into Fabric. [14] | Reviewed, not selected. EVM access is an alternative if literal ETH behavior is required.
+
+Microsoft Azure | The assignment correctly warns about retired Azure Blockchain Service. Managed CCF is also deprecated; current Microsoft guidance points to Azure confidential ledger. Such ledger services are not a drop-in Solidity casino. [15] | Reviewed, not selected. A compute-hosted chain would require a separate architecture and validation.
+
+IBM and Oracle share the Fabric execution model, so a single chaincode port is reusable while identities, network/channel configuration, authentication, client adapters and commit evidence remain platform-specific. Two local profiles are not two deployed cloud platforms.
+
+Part II - Working local Ethereum application
+
+Following the TA's local-work clarification, I implemented and executed the tutorial-derived casino on Ganache, an isolated Ethereum development EVM (chain ID 31337). Real Solidity bytecode runs and native development ETH is transferred by transactions. No real-money ETH, cloud account, Sepolia transaction or production network is involved. [16]
+
+Tutorial behavior | Executed local implementation
+
+Choose a number from 1 to 10 | bet(number) accepts 1-10, rejects invalid numbers and enforces a positive minimum stake.
+
+Collect stakes from 100 participants | 100 distinct disposable local accounts each submit one bet per round; further bets are rejected.
+
+Hold Ether and calculate winner shares | Native test ETH is held in the contract, rather than teaching credits. Each winning address receives one equal share; integer remainder goes to the first winner.
+
+Obtain and settle a winning result | requestRandomness creates a query ID; an authorized local callback supplies a mock result, closes the round and advances its number.
+
+Withdraw prize or refund | claim(round) performs a separate EVM transfer. Duplicate/losing claims are rejected; no-winner and seven-day timeout refunds are tested.
+
+Concrete local architecture
+
+Browser page on 127.0.0.1:18088 -> ethers.js JSON-RPC provider -> Ganache node on 127.0.0.1:18547 -> deployed Casino bytecode -> mined local receipt/state -> refreshed page. Startup prepares 99 bets; the browser's selected account sends the 100th bet. The local operator account supplies the mock callback. All services bind to loopback.
+
+What is mocked
+
+Only the external oracle boundary is replaced by MockOraclize.sol. It authenticates a local operator but does not verify a cryptographic randomness proof or contact a real oracle. The fixture result is predictable and deliberately disclosed. The compiler is the legacy solc 0.4.24 with optimization (200 runs), retained for the tutorial-derived code; this is educational software, not a production casino.
+
+The earlier Node.js Fabric credit port, lifecycle package and IBM/Oracle adapters remain optional research artifacts. They are not the active asset model of this local submission, so no approval of teaching credits is assumed or needed to explain the native-ETH demonstration.
+
+Part II - Actual execution and verification
+
+Local EVM: 21 checks passed
+
+npm run test:evm compiles and deploys the actual contract bytecode on an isolated Ganache EVM, runs a full 100-address round, requests and settles the mock result, pays every winner and checks that player liabilities become zero. It also checks invalid numbers, low stakes, early/duplicate requests, unauthorized/unknown/replayed callbacks, the 101st bet, duplicate/losing claims, duplicate bets, a new round, premature refund rejection, expiry refund and no-winner refunds.
+
+The exact micro-denomination accounting test uses a 1,001-wei pot and ten winners: the first receives 101 wei and the other nine receive 100 wei. They sum to 1,001 wei. These are native local ETH units, not Fabric credits. The two-participant no-winner boundary test returns the original 10- and 12-wei stakes.
+
+Browser integration: 8 checks passed
+
+The browser connected to deployed bytecode, observed 99 prepared EVM bets, submitted the 100th bet with 0.001 test ETH, requested a result, submitted the authorized mock callback, displayed a positive entitlement and claimed it. Four browser-driven EVM receipts have status 1. The page advances to round 2, the claimed entitlement becomes zero, no browser JavaScript errors occur and the 390-pixel layout has no horizontal overflow.
+
+Recorded local deployment
+
+Chain ID: 31337. Contract address: 0x09a402DA8f2400b9836717A1fB42089f03DE524e.
+
+Deployment transaction: 0x7aa634a9ff59c9cb02f35527ad35b6d6554f1b6a02c5162e359428baddfe1418. Deployment status: 1. Minimum stake: 0.001 test ETH; round size: 100; prepared startup bets: 99. Full hashes, block numbers, statuses and gas usage are in evidence/evm-deployment.json and evidence/evm-browser-check.json. These hashes belong to the local chain and cannot be looked up on Etherscan.
+
+Separate Fabric extension checks
+
+The optional Fabric prototype retains its separately recorded 11 local state/adapter/HTTP checks and generated metadata. They do not prove Fabric peer consensus, CA enrollment, ordering or MVCC. Neither that extension nor the EVM demo is claimed to have run on IBM or Oracle.
+
+Evidence: evidence/evm-tests.json, evidence/evm-deployment.json, evidence/evm-browser-check.json and browser screenshots. Reproduce with npm ci, npm run test:evm, then npm run demo:evm. For browser automation, install Playwright as explained in README.md.
+
+Part II - Scope, cloud migration and submission
+
+Scope accepted for local work
+
+The student supplied the TA's reply on December 4, 2026: without cloud accounts, cloud deployment can be deferred and the work can be completed locally. This submission applies that clarification. The original two-cloud instruction is addressed through the cloud review and prepared extension, while actual service deployment remains deferred. No cloud instances or cloud transactions are invented.
+
+Preserving the tutorial's asset semantics
+
+The primary demonstration uses native local Ethereum test balances and Solidity transfers, preserving the Ether staking/claim mechanism. It does not depend on approval for a teaching-credit substitution. The optional Fabric version uses non-redeemable credits and an assigned seed commitment/reveal; it must be presented as a different asset/oracle model if developed further.
+
+What a later cloud migration would require
+
+IBM and Oracle Fabric targets require supported accounts/runtimes, channel and identity setup, install/approve/commit lifecycle, enrollment-based client signing and actual VALID commit evidence. The supplied Gateway/REST adapters and deployment guides prepare those steps. The Oracle REST integration is version-dependent and untested live; HTTP success is not automatically a valid ledger commit.
+
+If the instructor instead requests native ETH on cloud infrastructure, retain the EVM application and use an authorized cloud node/runtime route. An EVM application and a native Fabric application are distinct execution models; this report does not claim that uploading Solidity unchanged runs it as Fabric chaincode.
+
+Repository and LMS
+
+Programming files, lockfiles and local evidence are organized for the existing course repository: https://github.com/p8zvvckk5s-jpg/ethereum-course-assignments/tree/main/Assignment_Lab5 . The final report and code package identify exactly what ran locally. The student must upload the final PDF/code to Univ.AI LMS before the official deadline and verify instructor/TA repository access. No LMS submission is claimed.
+
+Reproducible demonstration
+
+npm ci; npm run test:evm; npm run demo:evm. Open http://127.0.0.1:18088, connect the local account, choose a number and stake, then submit the 100th bet. Request the result, use the explicitly labeled mock callback and claim for completed round 1 if eligible. The local chain is disposable: restarting creates fresh transactions and a new demonstration history.
+
+References - Fabric and legacy IOTA
+
+Official project documentation, original implementation documentation and the original Fabric paper. Web review: December 4, 2026.
+
+[1] Hyperledger Fabric, Channels
+https://hyperledger-fabric.readthedocs.io/en/latest/channels.html
+
+[2] Hyperledger Fabric, Blockchain network: peer roles
+https://hyperledger-fabric.readthedocs.io/en/release-2.2/network/network.html
+
+[3] IOTA Foundation, The Tangle: an Illustrated Introduction, Part 3 (2018)
+https://blog.iota.org/the-tangle-an-illustrated-introduction-f359b8b2ec80/
+
+[4] Hyperledger Fabric, Introduction: execute-order-validate
+https://hyperledger-fabric.readthedocs.io/en/latest/whatis.html
+
+[5] Hyperledger Fabric, Fabric chaincode lifecycle
+https://hyperledger-fabric.readthedocs.io/en/latest/chaincode_lifecycle.html
+
+[6] IOTA legacy implementation and archived design documentation
+https://pkg.go.dev/github.com/iotaledger/iota.go@v1.0.0/api
+
+[6a] IOTA legacy signature security levels and input/remainder bundle entries
+https://pkg.go.dev/github.com/iotaledger/iota.go/consts
+
+[6b] IOTA, TIP-18: transition from account-based ledger to UTXO
+https://iotaledger.github.io/tips/tips/TIP-0018/tip-0018.html
+
+[7] Androulaki et al., Hyperledger Fabric: A Distributed Operating System for Permissioned Blockchains (2018)
+https://arxiv.org/abs/1801.10228
+
+[8] Hyperledger Fabric, Transaction Flow
+https://hyperledger-fabric.readthedocs.io/en/release-1.4/txflow.html
+
+[9] IBM, About IBM Support for Hyperledger Fabric
+https://www.ibm.com/docs/en/hlf-support/1.0.0?topic=started-about-support-hyperledger-fabric
+
+[10] Hyperledger Fabric, Membership Service Provider
+https://hyperledger-fabric.readthedocs.io/en/latest/membership/membership.html
+
+[11] Hyperledger Fabric, Ledger
+https://hyperledger-fabric.readthedocs.io/en/latest/ledger/ledger.html
+
+References - Cloud services and tutorial
+
+[12] AWS, What is AMB Access Ethereum; end-of-support notice
+https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/managed-blockchain-ethereum-overview.html
+
+[13] Oracle, Blockchain Platform tutorials on OCI
+https://docs.oracle.com/en/cloud/paas/blockchain-cloud/tutorials-oci.html
+
+[13a] Oracle, REST v2 Send a Transaction (versioned Enterprise reference)
+https://docs.oracle.com/en/database/other-databases/blockchain-enterprise/21.1/rest-api/op-restproxy-api-v2-channels-channelid-transactions-post.html
+
+[14] Google Cloud, Blockchain RPC quickstart
+https://docs.cloud.google.com/blockchain-rpc/docs/quickstart
+
+[14a] Google Cloud, Blockchain Node Engine
+https://cloud.google.com/blockchain-node-engine
+
+[15] Microsoft, Migrating from Azure Managed CCF to Azure confidential ledger
+https://learn.microsoft.com/en-us/azure/confidential-ledger/managed-confidential-consortium-framework-migration
+
+[16] Merunas Grincalaitis, The ultimate end-to-end Ethereum DApp tutorial (2017)
+https://medium.com/ethereum-developers/the-ultimate-end-to-end-tutorial-to-create-and-deploy-a-fully-descentralized-dapp-in-ethereum-18f0cf6d7e0e
+
+Scope and source acknowledgment
+
+The cloud-service review describes documentation, not personal use of those services. Product eligibility, provisioning and actual runtime support require account-side confirmation. The historical tutorial and legacy IOTA materials are used only for their stated educational/version context. The tutorial MIT license is preserved in the code package.
